@@ -1,0 +1,154 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f0f4ff, #e6f0ff);
+    text-align: center;
+    margin-top: 50px;
+}
+
+h1{
+    color: #1e3a8a;
+    font-size: 38px;
+    font-weight: bold;
+}
+
+input {
+    padding: 12px;
+    width: 350px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+input:focus{
+    outline: none;
+    border: 2px solid #2563eb;
+    box-shadow: 0 0 10px rgba(37, 99, 235, 0.3);
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    transition: 0.3s;
+}
+#progress-container {
+    width: 300px;
+    height: 20px;
+    background-color: #ddd;
+    margin: 15px auto;
+    border-radius: 10px;
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #2563eb;
+    border-radius: 10px;
+}
+
+h3{
+    color: #2563eb;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.container {
+    width: 750px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+}
+#result{
+    margin-top: 20px;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    font-size: 18px;
+    line-height: 1.8;
+    text-align: left;
+    max-width: 500px;
+    margin: 20px auto;
+}
+
+footer{
+    margin-top: 30px;
+    padding: 15px;
+    color: #6b7280;
+    font-size: 14px;
+    text-align: center;
+    border-top: 1px solid #e5e7eb;
+}
+
+.dark-mode{
+    background-color: #121212;
+    color: white;
+}
+
+.dark-mode #result{
+    background: #2a2a2a;
+    color: white;
+    border: 1px solid #444;
+}
+
+.dark-mode .container{
+    background-color: #1e1e1e;
+}
+
+.dark-mode input{
+    background-color: #333;
+    color: white;
+    border: 1px solid #555;
+}
+
+.dark-mode h1,
+.dark-mode h3,
+.dark-mode label{
+    color: white;
+}
+.dark-mode #result{
+    background-color: #2a2a2a;
+    color: white;
+    border: 1px solid #444;
+}
+label{
+    font-weight: 600;
+    color: #374151;
+}
+
+@media (max-width: 768px){
+
+    .container{
+        width: 90%;
+        padding: 20px;
+    }
+
+    input{
+        width: 90%;
+    }
+
+    button{
+        width: 90%;
+        margin-top: 10px;
+    }
+
+    #progress-container{
+        width: 90%;
+    }
+}
+p{
+    color:#6b7280;
+    font-size:14px;
+    margin-top:-5px;
+    margin-bottom:20px;
+}

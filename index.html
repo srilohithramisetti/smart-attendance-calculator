@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Attendance Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+
+    <h1>📊 Smart Attendance Calculator</h1>
+    <h2>Smart Attendance Calculator V1</h2>
+    <p>Track Attendance, Check Eligibility, and Improve Academic Performance</p>
+
+    <label>Student Name:</label>
+    <input type="text" id="student"><br><br>
+
+    <label>Subject Name:</label>
+    <input type="text" id="subject"><br><br>
+
+    <label>Total Classes:</label>
+    <input type="number" id="total"><br><br>
+
+    <label>Attended Classes:</label>
+    <input type="number" id="attended"><br><br>
+
+    <button onclick="calculateAttendance()">Calculate</button>
+    <button onclick="resetForm()">Reset</button>
+    <button id="themeBtn" onclick="toggleDarkMode()">Dark Mode</button>
+
+    <div id="progress-container">
+    <div id="progress-bar"></div>
+</div>
+
+    <p id="result"></p>
+    <script>
+function calculateAttendance() {
+
+    if (
+    document.getElementById("student").value === "" ||
+    document.getElementById("subject").value === "" ||
+    document.getElementById("total").value === "" ||
+    document.getElementById("attended").value === ""
+) {
+    document.getElementById("result").innerHTML =
+        "Please fill all fields!";
+    return;
+}
+
+    let total = document.getElementById("total").value;
+    let attended = document.getElementById("attended").value;
+    if (Number(total) < 0 || Number(attended) < 0) {
+    document.getElementById("result").innerHTML =
+    "Values Cannot Be Negative!";
+    return;
+}
+
+    if (Number(attended) > Number(total)) {
+    document.getElementById("result").innerHTML =
+        "Attended Classes Cannot Be Greater Than Total Classes!";
+    return;
+}
+
+    let attendance = (attended / total) * 100;
+
+    document.getElementById("progress-bar").style.width =
+    attendance + "%";
+
+    if (attendance >= 75) {
+    document.getElementById("progress-bar").style.backgroundColor = "green";
+}
+else if (attendance >= 50) {
+    document.getElementById("progress-bar").style.backgroundColor = "orange";
+}
+else {
+    document.getElementById("progress-bar").style.backgroundColor = "red";
+}
+
+    if (attendance >= 75) {
+    document.getElementById("progress-bar").style.backgroundColor = "green";
+}
+else if (attendance >= 50) {
+    document.getElementById("progress-bar").style.backgroundColor = "orange";
+}
+else {
+    document.getElementById("progress-bar").style.backgroundColor = "red";
+}
+
+    let grade = "";
+    let status = "";
+    let needToAttend = 0;
+    let summary = "";
+    let report = "";
+    let safeMiss = 0;
+
+if (attendance >= 90) {
+    grade = "Excellent";
+} else if (attendance >= 75) {
+    grade = "Good";
+} else if (attendance >= 50) {
+    grade = "Average";
+} else {
+    grade = "Poor";
+}
+
+if (attendance >= 75) {
+    status = "Eligible";
+} else {
+    status = "Not Eligible";
+}
+
+if (attendance < 75) {
+    needToAttend = Math.ceil((75 * total - 100 * attended) / 25);
+}
+
+if (attendance >= 75) {
+    summary = "Attendance Requirement Met";
+} else {
+    summary = "Attendance Improvement Required";
+}
+report = "Subject Report Generated";
+
+if (attendance >= 75) {
+    safeMiss = Math.floor(attended - (0.75 * total));
+}
+
+let currentDate = new Date().toLocaleString();
+let remark = "";
+
+if (attendance >= 90) {
+    remark = "Excellent Attendance";
+}
+else if (attendance >= 75) {
+    remark = "Good Attendance";
+}
+else if (attendance >= 60) {
+    remark = "Improve Attendance";
+}
+else {
+    remark = "Critical Attendance";
+}
+
+    document.getElementById("result").innerHTML =
+"<h3>Result</h3>" +
+"Student: " + document.getElementById("student").value + "<br>" +
+"Subject: " + document.getElementById("subject").value + "<br>" +
+"Attendance: " + attendance.toFixed(2) + "%<br>" +
+"Grade: " + grade + "<br>" +
+"Status: " + status + "<br>" +
+"You Need To Attend: " + needToAttend + " More Classes" + "<br>" +
+"Attendance Summary: " + summary + "<br>" +
+"Subject Report: " + report + "<br>" +
+"Safe Miss Classes: " + safeMiss + "<br>" +
+"Remark: " + remark + "<br>" +
+"Generated On: " + currentDate;
+}
+function resetForm() {
+    document.getElementById("student").value = "";
+    document.getElementById("subject").value = "";
+    document.getElementById("total").value = "";
+    document.getElementById("attended").value = "";
+
+    document.getElementById("result").innerHTML = "";
+
+    document.getElementById("progress-bar").style.width = "0%";
+}
+function toggleDarkMode() {
+
+    document.body.classList.toggle("dark-mode");
+
+    let btn = document.getElementById("themeBtn");
+
+    if(document.body.classList.contains("dark-mode")) {
+        btn.innerHTML = "Light Mode";
+    } else {
+        btn.innerHTML = "Dark Mode";
+    }
+
+}
+</script>
+
+</div>
+<footer>
+    Created By Lohith | Smart Attendance Calculator V1
+</footer>
+</body>
+</html>
